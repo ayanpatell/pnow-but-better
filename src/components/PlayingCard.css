@@ -1,0 +1,99 @@
+.playing-card {
+    width: 60px;
+    height: 84px;
+    border-radius: 6px;
+    position: relative;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.1);
+    user-select: none;
+    display: inline-block;
+    background-color: #fff;
+    font-family: var(--pn-font);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.playing-card.card-back {
+    background-color: #fff;
+    border: 3px solid #fff;
+}
+
+.card-back-pattern {
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(45deg,
+            #cfcfd4,
+            #cfcfd4 4px,
+            #e5e5ea 4px,
+            #e5e5ea 8px);
+    border-radius: 4px;
+}
+
+.playing-card.card-face {
+    background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px;
+}
+
+.card-corner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+}
+
+.card-corner.top-left {
+    align-self: flex-start;
+}
+
+.card-corner.bottom-right {
+    align-self: flex-end;
+    transform: rotate(180deg);
+}
+
+.card-rank {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.card-suit-small {
+    font-size: 0.9rem;
+    margin-top: -2px;
+}
+
+.card-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.2rem;
+    opacity: 0.8;
+}
+
+/* Modifiers for responsive/different areas */
+.playing-card.small {
+    width: 45px;
+    height: 64px;
+    border-radius: 5px;
+}
+
+.playing-card.small .card-rank {
+    font-size: 0.9rem;
+}
+
+.playing-card.small .card-suit-small {
+    font-size: 0.75rem;
+}
+
+.playing-card.small .card-center {
+    font-size: 1.6rem;
+}
+
+/* Table layout overlaps */
+.hole-card {
+    position: absolute;
+    transform-origin: bottom center;
+}

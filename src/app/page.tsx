@@ -1,65 +1,93 @@
-import Image from "next/image";
+"use client";
+
+import { useState, useEffect } from "react";
+import { useRouter } from 'next/navigation';
+import { socket } from '@/lib/socket';
+import "./page.css";
 
 export default function Home() {
+  const [playerName, setPlayerName] = useState("");
+  const [isConnecting, setIsConnecting] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    socket.on('connect_error', () => {
+      setIsConnecting(false);
+      alert("Failed to connect to the game server. Ensure backend is running on port 3001.");
+    });
+    return () => {
+      socket.off('connect_error');
+    };
+  }, []);
+
+  const handleCreateGame = () => {
+    if (!playerName.trim()) return alert("Nickname required to play!");
+
+    setIsConnecting(true);
+    socket.connect();
+
+    const onConnect = () => {
+      socket.emit('createRoom', { playerName }, (response: any) => {
+        setIsConnecting(false);
+        if (response && response.roomId) {
+          router.push(`/game/${response.roomId}?name=${encodeURIComponent(playerName)}`);
+        } else {
+          alert("Failed to create the room on the server.");
+        }
+      });
+      socket.off('connect', onConnect);
+    };
+
+    if (socket.connected) {
+      onConnect();
+    } else {
+      socket.on('connect', onConnect);
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="lobby-container">
+      <div className="lobby-brand">
+        <div className="lobby-logo-icon">♠</div>
+        <h1>Poker Now</h1>
+        <h2>No-Limit Texas Hold'em</h2>
+      </div>
+
+      <div className="lobby-box">
+        <div className="lobby-box-header">
+          <span>&lt; Back</span>
+          <h3>Create New Game</h3>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="lobby-input-group">
+          <label>Game Type</label>
+          <div className="lobby-static-value">No-Limit Hold'em</div>
         </div>
-      </main>
+
+        <div className="lobby-input-group">
+          <label>Your Nickname</label>
+          <input
+            type="text"
+            placeholder="e.g. Phil Ivey"
+            value={playerName}
+            onChange={(e) => setPlayerName(e.target.value)}
+            disabled={isConnecting}
+            maxLength={15}
+          />
+        </div>
+
+        <button
+          className="button-1 green lobby-submit"
+          onClick={handleCreateGame}
+          disabled={isConnecting}
+        >
+          {isConnecting ? "Connecting..." : "Create Game"}
+        </button>
+      </div>
+
+      <div className="lobby-footer">
+        Play poker with friends online • Free forever
+      </div>
     </div>
   );
 }

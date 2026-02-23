@@ -1,0 +1,83 @@
+.poker-table {
+    width: 85vw;
+    height: 60vh;
+    max-width: 1200px;
+    max-height: 800px;
+    min-height: 400px;
+    background: transparent;
+    border-radius: 50% / 50%;
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    /* Subtle glowing ring */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+    .poker-table {
+        background: rgba(28, 28, 30, 0.3);
+        /* Subtle dark slate matte for desktop */
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5), 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+}
+
+.table-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    z-index: 2;
+}
+
+.pot-container {
+    background-color: transparent;
+    padding: 0;
+    color: var(--pn-text-main);
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0px;
+    box-shadow: none;
+    opacity: 0.9;
+}
+
+.board-cards {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-placeholder {
+    width: 60px;
+    height: 84px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 1024px) {
+    .poker-table {
+        width: 90vw;
+        height: 50vh;
+    }
+}
+
+@media (max-width: 768px) {
+    .poker-table {
+        width: 100vw;
+        height: 65vh;
+        border-radius: 40% / 50%;
+        flex-direction: column;
+        border: none;
+        /* Fully transparent floating on mobile */
+    }
+
+    .card-placeholder {
+        width: 50px;
+        height: 72px;
+    }
+}

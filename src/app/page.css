@@ -1,0 +1,142 @@
+.lobby-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.lobby-brand {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeIn 0.5s ease;
+}
+
+.lobby-logo-icon {
+    width: 70px;
+    height: 70px;
+    background-color: var(--pn-green);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: white;
+    margin: 0 auto 15px auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.lobby-brand h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+}
+
+.lobby-brand h2 {
+    font-size: 1rem;
+    color: var(--pn-text-muted);
+    font-weight: 400;
+}
+
+.lobby-box {
+    background-color: var(--pn-box-bg);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 480px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--pn-box-border);
+    animation: slideUp 0.4s ease;
+}
+
+.lobby-box-header {
+    margin-bottom: 25px;
+}
+
+.lobby-box-header span {
+    font-size: 0.85rem;
+    color: var(--pn-text-muted);
+    cursor: pointer;
+    display: inline-block;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.lobby-box-header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.lobby-input-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2b292a;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border: 1px solid var(--pn-box-border);
+}
+
+.lobby-input-group label {
+    color: #a0a0a0;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.lobby-static-value {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.lobby-input-group input {
+    background: transparent;
+    border: none;
+    text-align: right;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 700;
+    width: 150px;
+}
+
+.lobby-input-group input::placeholder {
+    color: #555;
+    font-weight: 400;
+}
+
+.lobby-submit {
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    font-size: 1.1rem;
+}
+
+.lobby-footer {
+    margin-top: 40px;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

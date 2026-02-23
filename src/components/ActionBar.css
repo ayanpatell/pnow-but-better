@@ -1,0 +1,124 @@
+.action-bar-container {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    z-index: 50;
+    pointer-events: none;
+    font-family: var(--pn-font);
+}
+
+.action-bar-container * {
+    pointer-events: auto;
+}
+
+.bet-controls-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background: rgba(28, 28, 30, 0.6);
+    padding: 0.8rem 1.2rem;
+    border-radius: 20px;
+    gap: 1.5rem;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.slider-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bet-amount {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--pn-text-main);
+    min-width: 50px;
+    text-align: right;
+}
+
+.bet-slider {
+    width: 200px;
+    cursor: pointer;
+    accent-color: #f5f5f7;
+    height: 4px;
+    border-radius: 2px;
+}
+
+.quick-bets {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.pn-btn-small {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: var(--pn-text-main);
+    border-radius: 12px;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pn-btn-small:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+.pn-btn-small:active {
+    transform: translateY(1px);
+}
+
+.action-buttons-row {
+    display: flex;
+    gap: 0.8rem;
+}
+
+/* Base override for standard pill button height in Action Bar */
+.action-buttons-row .button-1 {
+    min-width: 120px;
+    height: 48px;
+    font-size: 1.05rem;
+}
+
+.btn-fold {
+    color: var(--pn-red);
+}
+
+@media (max-width: 768px) {
+    .action-bar-container {
+        bottom: 1rem;
+        right: 1rem;
+        left: 1rem;
+        align-items: center;
+    }
+
+    .action-buttons-row {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .action-buttons-row .button-1 {
+        flex: 1;
+        min-width: auto;
+        padding: 0 10px;
+    }
+
+    .bet-controls-row {
+        width: 100%;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .bet-slider {
+        width: 100%;
+    }
+}
